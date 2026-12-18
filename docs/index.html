@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Agent Orchestration Benchmarks & Failure-Mode Taxonomy (2026)</title>
+  <meta name="description" content="Open CC-BY-4.0 multi-agent orchestration benchmarks comparing stateful graphs, durable engines, serverless chains, and 24/7 VM hubs." />
+  <style>
+    body{margin:0;background:#FAFAF7;color:#141619;font:400 17px/1.62 system-ui,-apple-system,sans-serif}
+    header{background:#141619;color:#FAFAF7;padding:38px 24px;border-bottom:4px solid #9B1D36}
+    main{max-width:960px;margin:0 auto;padding:36px 24px 64px}
+    h1{margin:0 0 10px;font-size:2rem;line-height:1.15}
+    h2{margin:34px 0 12px;font-size:1.35rem;border-bottom:1px solid #D8D4C9;padding-bottom:6px}
+    a{color:#9B1D36;font-weight:600}
+    header a{color:#F07A90}
+    table{width:100%;border-collapse:collapse;background:#FFFFFF;border:1px solid #D8D4C9;font-size:.92rem;margin:16px 0}
+    th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #D8D4C9;vertical-align:top}
+    th{background:#EFECE6;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+    .box{background:#FFFFFF;border:1px solid #D8D4C9;border-left:4px solid #9B1D36;padding:16px 18px;margin:20px 0}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="max-width:960px;margin:0 auto">
+      <div style="font-family:monospace;font-size:.8rem;letter-spacing:.08em;color:#F07A90">CC-BY-4.0 OPEN BENCHMARK MIRROR</div>
+      <h1>Multi-Agent Orchestration Runtime Benchmarks (2026)</h1>
+      <p style="margin:0;color:#C8CCD2">Structured runtime comparison matrices and production failure-mode controls published alongside <a href="https://aiorchestrationtools.com/">AI Orchestration Tools</a>.</p>
+    </div>
+  </header>
+  <main>
+    <div class="box">
+      <strong>Run the Interactive Stack Matcher:</strong> Score all five orchestration classes against your agent count, execution mode, browser or shell requirements, and human-approval gates inside the browser at <a href="https://aiorchestrationtools.com/">aiorchestrationtools.com</a>, or inspect <a href="https://aiorchestrationtools.com/managed-multi-agent-vm-hubs/">Managed 24/7 Multi-Agent VM Hubs</a> and the <a href="https://aiorchestrationtools.com/ai-orchestration-benchmark-datasets/">open benchmark catalog</a>.
+    </div>
+
+    <h2>1. Orchestration Pattern Runtime Matrix</h2>
+    <table>
+      <thead><tr><th>Runtime Class</th><th>State Durability</th><th>Continuous Run Ceiling</th><th>Browser & Shell Readiness</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Managed 24/7 Multi-Agent VM Hub</strong></td><td>Persistent OS disk + SQLite/Postgres WAL</td><td>Unbounded (systemd timers + daemons)</td><td>Native Playwright Chromium, Python, Node, git worktrees</td></tr>
+        <tr><td><strong>Stateful Graph Framework (LangGraph-style)</strong></td><td>Checkpointed thread state</td><td>Host process bound</td><td>External sandbox container required</td></tr>
+        <tr><td><strong>Durable Execution Engine (Temporal-style)</strong></td><td>Deterministic event history replay</td><td>Months (durable timers & signals)</td><td>External activity worker pool required</td></tr>
+        <tr><td><strong>Role-Based Agent Crew (CrewAI-style)</strong></td><td>Session memory / basic store</td><td>Minutes (single script lifecycle)</td><td>Limited wrappers; fragile stateful sessions</td></tr>
+        <tr><td><strong>Serverless / Visual Workflow Chain</strong></td><td>Stateless per-request payload</td><td>60s to 15m hard platform timeout</td><td>Blocked or requires external remote browser API</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Ten Production Failure Modes Tracked in 2026</h2>
+    <ul>
+      <li><strong>FM-01 Serverless Timeout & Lost Browser State:</strong> Mitigated by persistent Linux VM runtimes with local disk workspaces (<a href="https://aiorchestrationtools.com/vm-backed-agents-vs-serverless-chains/">VM vs Serverless Architecture</a>).</li>
+      <li><strong>FM-02 Recursive Tool-Call Loop:</strong> Mitigated by hard per-run hop caps (12 to 20 turns) and terminal 4xx classification (<a href="https://aiorchestrationtools.com/agent-observability-guardrails-hitl/">Observability & HITL Guardrails</a>).</li>
+      <li><strong>FM-03 Non-Idempotent Write Duplication:</strong> Mitigated by deterministic step idempotency keys persisted prior to dispatch (<a href="https://aiorchestrationtools.com/stateful-vs-stateless-agent-workflows/">Stateful vs Stateless Workflows</a>).</li>
+      <li><strong>FM-04 Prompt-Injected Secret Leakage:</strong> Mitigated by host-side secret proxies outside shell env vars and egress allowlists (<a href="https://aiorchestrationtools.com/agent-security-and-sandboxing/">Agent Security & Sandboxing</a>).</li>
+      <li><strong>FM-08 MCP Tool Schema Bloat:</strong> Mitigated by partitioning tools into scoped 5-to-8-tool specialists (<a href="https://aiorchestrationtools.com/mcp-tool-orchestration/">MCP Tool Orchestration</a>).</li>
+    </ul>
+
+    <h2>3. Direct Open Dataset Downloads (CSV & JSON)</h2>
+    <ul>
+      <li><a href="./datasets/orchestration-pattern-matrix.csv">orchestration-pattern-matrix.csv</a> | <a href="./datasets/orchestration-pattern-matrix.json">JSON</a></li>
+      <li><a href="./datasets/multi-agent-failure-modes.csv">multi-agent-failure-modes.csv</a> | <a href="./datasets/multi-agent-failure-modes.json">JSON</a></li>
+      <li><a href="./datasets/runtime-timeout-and-isolation-benchmarks.csv">runtime-timeout-and-isolation-benchmarks.csv</a> | <a href="./datasets/runtime-timeout-and-isolation-benchmarks.json">JSON</a></li>
+    </ul>
+  </main>
+</body>
+</html>

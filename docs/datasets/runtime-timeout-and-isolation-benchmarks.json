@@ -1,0 +1,47 @@
+{
+  "id": "aot-runtime-isolation-benchmarks-2026",
+  "name": "Agent Runtime Timeout, Memory & Isolation Envelopes (2026)",
+  "description": "Reference engineering ceilings across serverless functions, ephemeral containers, and dedicated 24/7 multi-agent VM hubs for browser, shell, cron, and stateful agent workloads.",
+  "license": "CC-BY-4.0",
+  "updated": "2026-12-18",
+  "source_domain": "aiorchestrationtools.com",
+  "columns": [
+    "runtime_tier",
+    "hard_timeout_envelope",
+    "filesystem_persistence",
+    "browser_session_continuity",
+    "cron_native_support",
+    "isolation_boundary",
+    "recommended_agent_band"
+  ],
+  "row_count": 3,
+  "rows": [
+    {
+      "runtime_tier": "Edge Worker / FaaS Micro-Handler",
+      "hard_timeout_envelope": "30s to 5m CPU/wall ceiling",
+      "filesystem_persistence": "None (stateless memory only)",
+      "browser_session_continuity": "None without external remote browser service",
+      "cron_native_support": "Trigger only; long sweeps drop mid-batch",
+      "isolation_boundary": "V8 isolate (no arbitrary Linux binaries)",
+      "recommended_agent_band": "1 to 2 lightweight webhook classifiers"
+    },
+    {
+      "runtime_tier": "Ephemeral Container Sandbox",
+      "hard_timeout_envelope": "15m to 60m per job",
+      "filesystem_persistence": "Ephemeral scratch disk cleared on exit",
+      "browser_session_continuity": "Single-run only; cookies lost on recycle",
+      "cron_native_support": "External orchestrator scheduler required",
+      "isolation_boundary": "Container namespace / microVM",
+      "recommended_agent_band": "3 to 8 bursty CI or code-exec tasks"
+    },
+    {
+      "runtime_tier": "Dedicated 24/7 Multi-Agent VM Hub",
+      "hard_timeout_envelope": "Unbounded (persistent systemd services)",
+      "filesystem_persistence": "Persistent NVMe disk + git worktrees + local WAL DB",
+      "browser_session_continuity": "Persistent Chromium profiles + CDP session reuse",
+      "cron_native_support": "Native systemd timers + single-flight lease locks",
+      "isolation_boundary": "Single-tenant dedicated Linux VM + private secret vault",
+      "recommended_agent_band": "4 to 40+ continuous ops, browser, code, and HITL agents"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "license": "CC-BY-4.0",
+  "source_domain": "aiorchestrationtools.com",
+  "datasets": [
+    {
+      "id": "aot-orchestration-patterns-2026",
+      "stem": "orchestration-pattern-matrix",
+      "name": "Multi-Agent Orchestration Pattern Comparison Matrix (2026)",
+      "updated": "2026-12-18",
+      "rows": 5,
+      "csv": {
+        "path": "/datasets/orchestration-pattern-matrix.csv",
+        "sha256": "bfdbb7662ee9a9c9450e5c9514bbaff5d5b123f3f57678b78a75306ba445817f"
+      },
+      "json": {
+        "path": "/datasets/orchestration-pattern-matrix.json",
+        "sha256": "1a2528e671e5d900de20608e299990f1a78d33306a787ab6ae1a0d44d4017d12"
+      }
+    },
+    {
+      "id": "aot-failure-modes-2026",
+      "stem": "multi-agent-failure-modes",
+      "name": "Production Multi-Agent Failure Modes & Mitigation Controls (2026)",
+      "updated": "2026-12-18",
+      "rows": 10,
+      "csv": {
+        "path": "/datasets/multi-agent-failure-modes.csv",
+        "sha256": "9b97bd6456d4ac040c2a09e6ccfcace8c9fd6669ae08c0a1ec3260623f3b998f"
+      },
+      "json": {
+        "path": "/datasets/multi-agent-failure-modes.json",
+        "sha256": "63750860556119e887ab1c954d228a6c451b00a69e68832b2125d475026e9182"
+      }
+    },
+    {
+      "id": "aot-runtime-isolation-benchmarks-2026",
+      "stem": "runtime-timeout-and-isolation-benchmarks",
+      "name": "Agent Runtime Timeout, Memory & Isolation Envelopes (2026)",
+      "updated": "2026-12-18",
+      "rows": 3,
+      "csv": {
+        "path": "/datasets/runtime-timeout-and-isolation-benchmarks.csv",
+        "sha256": "9ed6d2b918eca067e1083595764ec567042af6e0e51c0fae2a183db5a8815f13"
+      },
+      "json": {
+        "path": "/datasets/runtime-timeout-and-isolation-benchmarks.json",
+        "sha256": "2239f6b5eedf5ce34df173bfd51c2fa9f338e76ce1482ed8aa3fea31fbea7fbb"
+      }
+    }
+  ]
+}

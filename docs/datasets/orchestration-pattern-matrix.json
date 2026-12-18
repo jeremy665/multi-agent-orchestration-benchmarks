@@ -1,0 +1,77 @@
+{
+  "id": "aot-orchestration-patterns-2026",
+  "name": "Multi-Agent Orchestration Pattern Comparison Matrix (2026)",
+  "description": "Structured engineering benchmark comparing stateful graph engines, role-based crews, durable execution kernels, serverless workflow chains, and managed 24/7 VM hubs across state durability, timeout ceiling, browser/shell support, HITL resume safety, and operational overhead.",
+  "license": "CC-BY-4.0",
+  "updated": "2026-12-18",
+  "source_domain": "aiorchestrationtools.com",
+  "columns": [
+    "pattern_id",
+    "pattern_name",
+    "architecture_class",
+    "state_durability",
+    "max_continuous_run",
+    "native_browser_shell",
+    "hitl_resume_safety",
+    "mcp_routing_ceiling",
+    "self_hosted_ops_load"
+  ],
+  "row_count": 5,
+  "rows": [
+    {
+      "pattern_id": "managed_vm_hub",
+      "pattern_name": "Managed 24/7 Multi-Agent VM Hub",
+      "architecture_class": "Persistent Isolated VM Runtime",
+      "state_durability": "Local OS disk + SQLite/Postgres WAL checkpoints",
+      "max_continuous_run": "Unbounded (24/7 daemon & cron)",
+      "native_browser_shell": "Native (Playwright CDP, Python, Node, git worktrees)",
+      "hitl_resume_safety": "High (durable queue + stale-revision checks)",
+      "mcp_routing_ceiling": "High (scoped per-role specialist servers)",
+      "self_hosted_ops_load": "Turnkey managed"
+    },
+    {
+      "pattern_id": "stateful_graph",
+      "pattern_name": "Stateful Graph Framework (LangGraph-style)",
+      "architecture_class": "Code-First Cyclic State Graph",
+      "state_durability": "Checkpointed thread state in Postgres/Redis",
+      "max_continuous_run": "Host process bound (needs worker keepalive)",
+      "native_browser_shell": "External container or VM sandbox required",
+      "hitl_resume_safety": "High (native graph interrupt + checkpoint resume)",
+      "mcp_routing_ceiling": "High (explicit conditional router nodes)",
+      "self_hosted_ops_load": "High (deployment, scaling, SDK upgrades)"
+    },
+    {
+      "pattern_id": "durable_engine",
+      "pattern_name": "Durable Execution Engine (Temporal-style)",
+      "architecture_class": "Event-Sourced Workflow Kernel",
+      "state_durability": "Deterministic event history replay",
+      "max_continuous_run": "Months (timers and signals survive restarts)",
+      "native_browser_shell": "External activity worker pool required",
+      "hitl_resume_safety": "Very High (signal-driven resume with exact replay)",
+      "mcp_routing_ceiling": "High (activity-wrapped tool boundaries)",
+      "self_hosted_ops_load": "Very High (cluster ops + determinism rules)"
+    },
+    {
+      "pattern_id": "role_crew",
+      "pattern_name": "Role-Based Agent Crew (CrewAI-style)",
+      "architecture_class": "Persona Delegation Abstraction",
+      "state_durability": "In-memory session or basic KV persistence",
+      "max_continuous_run": "Minutes (single script execution lifecycle)",
+      "native_browser_shell": "Limited wrapper tools; fragile on stateful sessions",
+      "hitl_resume_safety": "Moderate (custom wrapper required for multi-hour waits)",
+      "mcp_routing_ceiling": "Moderate (context bloat past 12+ tools)",
+      "self_hosted_ops_load": "Moderate (custom production hardening needed)"
+    },
+    {
+      "pattern_id": "serverless_chain",
+      "pattern_name": "Serverless & Visual Workflow Chain (n8n / FaaS)",
+      "architecture_class": "Stateless Webhook Integration Graph",
+      "state_durability": "Per-execution payload only",
+      "max_continuous_run": "60s to 15m hard platform timeout",
+      "native_browser_shell": "Blocked or requires paid external browser API",
+      "hitl_resume_safety": "Low to Moderate (webhook callback glue)",
+      "mcp_routing_ceiling": "Low (flat tool lists per node)",
+      "self_hosted_ops_load": "Low initial setup, high debugging friction at scale"
+    }
+  ]
+}

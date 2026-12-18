@@ -1,0 +1,10 @@
+site_name: Multi-Agent Orchestration Benchmarks
+site_description: Open CC-BY-4.0 engineering benchmarks comparing multi-agent orchestration patterns, failure modes, and VM vs serverless runtimes.
+docs_dir: rtd-docs
+theme:
+  name: readthedocs
+nav:
+  - Overview: index.md
+  - Orchestration Patterns: patterns.md
+  - Production Failure Modes: failure-modes.md
+  - VM Hubs vs Serverless: vm-vs-serverless.md

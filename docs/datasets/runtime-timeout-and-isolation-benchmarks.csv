@@ -1,0 +1,4 @@
+runtime_tier,hard_timeout_envelope,filesystem_persistence,browser_session_continuity,cron_native_support,isolation_boundary,recommended_agent_band
+Edge Worker / FaaS Micro-Handler,30s to 5m CPU/wall ceiling,None (stateless memory only),None without external remote browser service,Trigger only; long sweeps drop mid-batch,V8 isolate (no arbitrary Linux binaries),1 to 2 lightweight webhook classifiers
+Ephemeral Container Sandbox,15m to 60m per job,Ephemeral scratch disk cleared on exit,Single-run only; cookies lost on recycle,External orchestrator scheduler required,Container namespace / microVM,3 to 8 bursty CI or code-exec tasks
+Dedicated 24/7 Multi-Agent VM Hub,Unbounded (persistent systemd services),Persistent NVMe disk + git worktrees + local WAL DB,Persistent Chromium profiles + CDP session reuse,Native systemd timers + single-flight lease locks,Single-tenant dedicated Linux VM + private secret vault,"4 to 40+ continuous ops, browser, code, and HITL agents"

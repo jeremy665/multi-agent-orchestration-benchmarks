@@ -1,0 +1,99 @@
+{
+  "id": "aot-failure-modes-2026",
+  "name": "Production Multi-Agent Failure Modes & Mitigation Controls (2026)",
+  "description": "Taxonomy of 10 production multi-agent orchestration failure modes with primary trigger conditions, measurable telemetry signals, and deterministic engineering controls.",
+  "license": "CC-BY-4.0",
+  "updated": "2026-12-18",
+  "source_domain": "aiorchestrationtools.com",
+  "columns": [
+    "failure_id",
+    "failure_mode",
+    "severity",
+    "primary_trigger",
+    "detection_metric",
+    "deterministic_control"
+  ],
+  "row_count": 10,
+  "rows": [
+    {
+      "failure_id": "FM-01",
+      "failure_mode": "Serverless Timeout & Lost Browser Session",
+      "severity": "Critical",
+      "primary_trigger": "Long-running web crawl or multi-step code run on FaaS",
+      "detection_metric": "Mid-step SIGTERM exit rate per 100 runs",
+      "deterministic_control": "Persistent Linux VM runtime with local filesystem and systemd watchdogs"
+    },
+    {
+      "failure_id": "FM-02",
+      "failure_mode": "Recursive Tool-Call Retry Loop",
+      "severity": "Critical",
+      "primary_trigger": "Unhandled 4xx validation error bounced between planner and worker",
+      "detection_metric": "Step depth > 15 or repeated identical tool signature in 60s",
+      "deterministic_control": "Hard per-run hop cap, terminal error taxonomy, and exponential circuit breaker"
+    },
+    {
+      "failure_id": "FM-03",
+      "failure_mode": "Non-Idempotent Write Duplication",
+      "severity": "Critical",
+      "primary_trigger": "Worker crash between external API write and checkpoint commit",
+      "detection_metric": "Duplicate external record IDs on retry audit",
+      "deterministic_control": "Deterministic idempotency keys persisted before outbound dispatch"
+    },
+    {
+      "failure_id": "FM-04",
+      "failure_mode": "Prompt-Injected Credential Exfiltration",
+      "severity": "Critical",
+      "primary_trigger": "Untrusted webpage or email read inside agent with live shell secrets",
+      "detection_metric": "Outbound egress block events and stdout secret-pattern alerts",
+      "deterministic_control": "Tool-free untrusted intake, host-side secret proxy, and egress allowlists"
+    },
+    {
+      "failure_id": "FM-05",
+      "failure_mode": "Context-Window Poisoning Across Handoffs",
+      "severity": "High",
+      "primary_trigger": "Raw HTML, logs, or full transcripts forwarded to supervisor agent",
+      "detection_metric": "Token growth ratio per hop and JSON parse failure rate",
+      "deterministic_control": "Typed schema handoffs with raw payloads stored on disk by reference ID"
+    },
+    {
+      "failure_id": "FM-06",
+      "failure_mode": "Overlapping Cron Lock Contention",
+      "severity": "High",
+      "primary_trigger": "Slow batch run collides with next scheduled cron invocation",
+      "detection_metric": "Concurrent lock rejection count and git/file write collisions",
+      "deterministic_control": "Single-flight atomic leases with heartbeat TTL and isolated per-run worktrees"
+    },
+    {
+      "failure_id": "FM-07",
+      "failure_mode": "Stale State After Human Approval Pause",
+      "severity": "High",
+      "primary_trigger": "Upstream CRM/ERP row mutates during 12h+ human approval delay",
+      "detection_metric": "HTTP 409 stale-revision guard triggers on resume",
+      "deterministic_control": "Store revision hash at gate creation and re-validate before committing writes"
+    },
+    {
+      "failure_id": "FM-08",
+      "failure_mode": "MCP Tool Schema Bloat & Misrouting",
+      "severity": "Medium",
+      "primary_trigger": "30+ verbose MCP schemas attached to a single generalist agent",
+      "detection_metric": "Wrong-tool invocation rate on 50-case golden eval suite",
+      "deterministic_control": "Scope specialist roles to 5 to 8 typed tools behind a lightweight intent router"
+    },
+    {
+      "failure_id": "FM-09",
+      "failure_mode": "Silent Queue Dead-Letter Starvation",
+      "severity": "High",
+      "primary_trigger": "Poison message blocks FIFO partition without alerting ops",
+      "detection_metric": "Oldest-message queue age > SLA threshold",
+      "deterministic_control": "Dead-letter routing after bounded attempts with immediate plain-text ops alerts"
+    },
+    {
+      "failure_id": "FM-10",
+      "failure_mode": "Unbounded Parallel Fan-Out Saturation",
+      "severity": "Medium",
+      "primary_trigger": "Batch sweep spawns 50+ concurrent browser or LLM workers on one host",
+      "detection_metric": "OOM kills and upstream HTTP 429 throttle bursts",
+      "deterministic_control": "Explicit worker semaphore pools (2 to 12 slots) matched to VM RAM and API quotas"
+    }
+  ]
+}
