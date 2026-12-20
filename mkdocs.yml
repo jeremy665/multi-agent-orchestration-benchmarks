@@ -8,3 +8,4 @@ nav:
   - Orchestration Patterns: patterns.md
   - Production Failure Modes: failure-modes.md
   - VM Hubs vs Serverless: vm-vs-serverless.md
+  - 2026 Crash Recovery Benchmark: crash-recovery-benchmark-2026.md

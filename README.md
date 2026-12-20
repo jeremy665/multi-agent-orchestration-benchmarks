@@ -13,6 +13,7 @@ Open CC-BY-4.0 engineering reference datasets and runtime selection benchmarks m
 ## Interactive Browser Matcher & Specifications
 
 - Interactive Multi-Agent Stack Matcher (100% client-side, PDF/DOCX/JSON export): https://aiorchestrationtools.com/
+- 2026 Measured Multi-Agent Crash Recovery Benchmark (1,680 workflows, CC-BY-4.0): https://aiorchestrationtools.com/measured-multi-agent-crash-recovery-benchmark-2026/
 - Dedicated 24/7 Managed Multi-Agent VM Hubs Architecture: https://aiorchestrationtools.com/managed-multi-agent-vm-hubs/
 - Full Benchmark Catalog & CSV/JSON Downloads: https://aiorchestrationtools.com/ai-orchestration-benchmark-datasets/
 
@@ -26,7 +27,7 @@ Compare runtimes for a workload or fetch the [benchmark files](docs/datasets/) t
 
 ### Quick test with curl
 
-List the 3 tools and their input schemas in `result.tools`.
+List the 4 tools and their input schemas in `result.tools`.
 
 ```bash
 curl -fsS 'https://aiorchestrationtools.com/api/mcp' \
@@ -172,7 +173,16 @@ Read the full benchmark collection or select one dataset by filename without its
 
 | Argument | Type | Allowed values |
 | --- | --- | --- |
-| `dataset` | `string` | `orchestration-pattern-matrix`, `multi-agent-failure-modes`, `runtime-timeout-and-isolation-benchmarks` |
+| `dataset` | `string` | `orchestration-pattern-matrix`, `multi-agent-failure-modes`, `runtime-timeout-and-isolation-benchmarks`, `orchestration-benchmarks-2026` |
+
+### `query_orchestration_benchmarks`
+
+Filter the December 2026 empirical multi-agent crash-recovery and WAL checkpoint benchmark (1,680 local Node.js workflows with real `SIGKILL` recovery and idempotent fencing).
+
+| Argument | Type | Allowed values |
+| --- | --- | --- |
+| `pattern` | `string` | `chain`, `fanout`, `memory`, `wal`, `fenced` |
+| `concurrency` | `integer` | `1`, `2`, `4` |
 
 ## A2A and REST
 
@@ -188,6 +198,7 @@ For example, use `match-orchestration-stack` as the `skill` in a message data pa
 | `POST /api/v1/stack-match` | Rank runtime patterns | JSON body with the `match_orchestration_stack` fields |
 | `GET /api/v1/patterns` | List patterns and presets | None |
 | `GET /api/v1/datasets` | Fetch benchmark data | `dataset` |
+| `GET /api/v1/benchmarks` | Filter 2026 crash-recovery study | `pattern`, `concurrency` |
 
 For `GET /api/v1/stack-match`, join `capabilities` with commas. The JSON POST body and MCP tool take a string array.
 
